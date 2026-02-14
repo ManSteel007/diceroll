@@ -1,3 +1,4 @@
+import 'package:diceroll/roller.dart';
 import 'package:flutter/material.dart';
 
 class GradientBackground extends StatelessWidget {
@@ -16,15 +17,7 @@ class GradientBackground extends StatelessWidget {
         ),
       ),
       child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            Image.asset('assets/images/dice-2.png', width: 200),
-            ElevatedButton(onPressed: (){
-
-            }, child: const Text('Roll Dice', style: TextStyle(color: Colors.black),))
-          ],
-        ),
+        child: DiceRoll()
       ),
     );
   }
