@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'dart:math';
+
+var randomGeneration = Random();
 
 class DiceRoll extends StatefulWidget {
  const DiceRoll({super.key});
@@ -10,18 +13,18 @@ class DiceRoll extends StatefulWidget {
 }
 
 class _DiceRollState extends State<DiceRoll> {
-  String diceImage = 'assets/images/dice-2.png';
+  var diceNumber = 2;
 
   @override
   Widget build(context) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Image.asset(diceImage, width: 200),
+        Image.asset('assets/images/dice-$diceNumber.png', width: 200),
         ElevatedButton(
           onPressed: () {
             setState(() {
-              diceImage = 'assets/images/dice-4.png';
+              diceNumber = randomGeneration.nextInt(6) + 1;
             });
           },
           child: const Text('Roll Dice', style: TextStyle(color: Colors.black)),
